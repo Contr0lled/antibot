@@ -46,7 +46,7 @@ if (file_exists($globalFile)) {
 // 3. IP BANNIE ? Exit immédiat, ZERO traitement
 $banFile = $dataDir . '/banned/' . $ipHash;
 if (file_exists($banFile) && filemtime($banFile) > $now - 600) {
-    header('Location: https://google.fr');
+    header('Location: https://mediapart.fr');
     exit;
 }
 
@@ -71,7 +71,7 @@ if ($count > 100) {
         @mkdir(dirname($banFile), 0755, true);
         touch($banFile);
     }
-    header('Location: https://google.fr');
+    header('Location: https://mediapart.fr');
     exit;
 }
 

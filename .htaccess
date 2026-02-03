@@ -5,14 +5,13 @@
 
 # Limiter la taille des requêtes (avant PHP)
 LimitRequestBody 10240
-LimitRequestFields 50
-LimitRequestFieldSize 4094
-LimitRequestLine 4094
+# LimitRequestFields, LimitRequestFieldSize, LimitRequestLine
+# ne sont pas autorisés dans .htaccess — à mettre dans la config Apache si besoin
 
-# Timeout court pour libérer les connexions
-<IfModule mod_reqtimeout.c>
-    RequestReadTimeout header=5 body=10
-</IfModule>
+# Timeout court — à mettre dans la config Apache, pas dans .htaccess
+# <IfModule mod_reqtimeout.c>
+#     RequestReadTimeout header=5 body=10
+# </IfModule>
 
 # Rate limiting bandwidth (si mod_ratelimit actif)
 <IfModule mod_ratelimit.c>
@@ -24,21 +23,21 @@ LimitRequestLine 4094
 
 RewriteEngine On
 
-# Force HTTPS
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Force HTTPS — désactivé car Cloudflare gère le SSL
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Block bots at Apache level → redirect silencieux vers Google
 RewriteCond %{HTTP_USER_AGENT} (curl|wget|python|scrapy|httpclient|java/|libwww|perl|ruby|go-http|axios|node-fetch|headless|phantom|selenium|puppeteer|playwright) [NC]
-RewriteRule .* https://google.fr [R=302,L]
+RewriteRule .* https://mediapart.fr [R=302,L]
 
 # Block empty User-Agent
 RewriteCond %{HTTP_USER_AGENT} ^$ [NC]
-RewriteRule .* https://google.fr [R=302,L]
+RewriteRule .* https://mediapart.fr [R=302,L]
 
 # Block requests without Accept header (bots)
 RewriteCond %{HTTP:Accept} ^$
-RewriteRule .* https://google.fr [R=302,L]
+RewriteRule .* https://mediapart.fr [R=302,L]
 
 # === PROTECTION FICHIERS ===
 

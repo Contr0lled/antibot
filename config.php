@@ -9,8 +9,8 @@ date_default_timezone_set('Europe/Paris');
 
 return [
     // ====== REDIRECTIONS ======
-    'target_url' => 'https://example.com',       // Humains → ici
-    'block_url' => 'https://google.fr',          // Bots → ici (invisible)
+    'target_url' => 'https://getmysocial.com/angxlstb',  // Humains → ici
+    'block_url' => 'https://mediapart.fr',               // Bots → ici (invisible)
 
     // ====== SEUILS (MODE STRICT + CHALLENGE) ======
     'instant_redirect_threshold' => 10,          // < 10 = redirect instantané (humain parfait)
